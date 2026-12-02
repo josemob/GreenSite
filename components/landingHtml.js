@@ -299,20 +299,20 @@ export default `<style data-gp-landing>
       </div>
       <div style="font-size:14px;line-height:1.5;color:#6B6A66;max-width:380px;padding-top:4px">La prueba: esta misma web corre con analítica y SEO técnico. Lo que te ofrecemos, lo usamos.</div>
     </div>
-    <div style="display:flex;flex-direction:column;border-bottom:1px solid rgba(13,13,13,.14)">
-      <div style="display:flex;gap:clamp(16px,2vw,26px);align-items:flex-start;padding:clamp(26px,3vw,40px) 0;border-top:1px solid rgba(13,13,13,.14)">
+    <div style="display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px)">
+      <div style="background:#FFFFFF;border:1px solid rgba(13,13,13,.05);border-radius:20px;padding:clamp(22px,2.4vw,32px);display:flex;gap:clamp(16px,2vw,24px);align-items:flex-start;box-shadow:0 12px 30px rgba(13,13,13,.05)">
         <div style="width:48px;height:48px;border-radius:14px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></div>
         <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Outfit',sans-serif;font-size:clamp(23px,2.3vw,30px);font-weight:600;letter-spacing:-.02em">SEO</div><div style="font-size:16px;line-height:1.55;color:#3A3836;max-width:460px">Posicionamos tu web en Google: estructura, contenido, velocidad y datos estructurados.</div></div>
       </div>
-      <div style="display:flex;gap:clamp(16px,2vw,26px);align-items:flex-start;padding:clamp(26px,3vw,40px) 0;border-top:1px solid rgba(13,13,13,.14)">
+      <div style="background:#FFFFFF;border:1px solid rgba(13,13,13,.05);border-radius:20px;padding:clamp(22px,2.4vw,32px);display:flex;gap:clamp(16px,2vw,24px);align-items:flex-start;box-shadow:0 12px 30px rgba(13,13,13,.05)">
         <div style="width:48px;height:48px;border-radius:14px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.6 4.3 4.3 1.6-4.3 1.6L12 14.3l-1.6-4.3L6.1 8.4l4.3-1.6L12 2.5zM18.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4zM5.5 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"></path></svg></div>
         <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Outfit',sans-serif;font-size:clamp(23px,2.3vw,30px);font-weight:600;letter-spacing:-.02em">GEO</div><div style="font-size:16px;line-height:1.55;color:#3A3836;max-width:460px">Optimización para buscadores de IA: que ChatGPT, Perplexity y Google AI te recomienden.</div></div>
       </div>
-      <div style="display:flex;gap:clamp(16px,2vw,26px);align-items:flex-start;padding:clamp(26px,3vw,40px) 0;border-top:1px solid rgba(13,13,13,.14)">
+      <div style="background:#FFFFFF;border:1px solid rgba(13,13,13,.05);border-radius:20px;padding:clamp(22px,2.4vw,32px);display:flex;gap:clamp(16px,2vw,24px);align-items:flex-start;box-shadow:0 12px 30px rgba(13,13,13,.05)">
         <div style="width:48px;height:48px;border-radius:14px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l3-4 3 2 4-6"></path></svg></div>
         <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Outfit',sans-serif;font-size:clamp(23px,2.3vw,30px);font-weight:600;letter-spacing:-.02em">Analítica</div><div style="font-size:16px;line-height:1.55;color:#3A3836;max-width:460px">Medimos visitas, origen y conversiones con GA4 para decidir con datos, no con corazonadas.</div></div>
       </div>
-      <div style="display:flex;gap:clamp(16px,2vw,26px);align-items:flex-start;padding:clamp(26px,3vw,40px) 0;border-top:1px solid rgba(13,13,13,.14)">
+      <div style="background:#FFFFFF;border:1px solid rgba(13,13,13,.05);border-radius:20px;padding:clamp(22px,2.4vw,32px);display:flex;gap:clamp(16px,2vw,24px);align-items:flex-start;box-shadow:0 12px 30px rgba(13,13,13,.05)">
         <div style="width:48px;height:48px;border-radius:14px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 3v18"></path><path d="M3 9h18"></path></svg></div>
         <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Outfit',sans-serif;font-size:clamp(23px,2.3vw,30px);font-weight:600;letter-spacing:-.02em">Mapas de calor</div><div style="font-size:16px;line-height:1.55;color:#3A3836;max-width:460px">Vemos dónde hacen clic y hasta dónde scrollean tus visitantes para subir la conversión.</div></div>
       </div>
