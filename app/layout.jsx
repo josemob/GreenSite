@@ -19,6 +19,7 @@ export const metadata = {
   creator: 'Greenpop Studio',
   alternates: { canonical: '/' },
   icons: { icon: '/favicon.svg' },
+  verification: { google: 'PdarPUMzn-8A08IDWPCXlpK4IWO9ar2WOvSYucTpuGQ' },
   openGraph: {
     type: 'website',
     siteName: 'Greenpop Studio',
