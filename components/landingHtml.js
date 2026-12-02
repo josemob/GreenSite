@@ -285,6 +285,46 @@ export default `<style data-gp-landing>
   </div>
 </section>
 
+<!-- OPTIMIZACIÓN Y CRECIMIENTO -->
+<section id="crecimiento" data-screen-label="Crecimiento" style="padding:clamp(24px,4vw,56px) 0;scroll-margin-top:90px">
+  <div style="background:#0D0D0D;color:#F3F2F2;border-radius:28px;padding:clamp(28px,4.5vw,60px);display:flex;flex-direction:column;gap:clamp(26px,3.4vw,42px)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+        <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#D4FF00">Optimización y crecimiento</div>
+        <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(32px,4vw,54px);line-height:1;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">No solo construimos tu web.</span><span style="display:block;font-weight:300;color:#D4FF00">Hacemos que crezca.</span></h2>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:rgba(243,242,242,.75);max-width:560px">Medimos, posicionamos y optimizamos para que tu web no solo exista: que te traiga clientes mes a mes.</p>
+      </div>
+      <a href="#contacto" style="display:flex;align-items:center;gap:10px;background:#D4FF00;color:#0D0D0D;padding:14px 22px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap">Cotizar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(14px,1.6vw,20px)">
+      <div style="background:rgba(243,242,242,.05);border:1px solid rgba(243,242,242,.12);border-radius:18px;padding:clamp(20px,2vw,26px);display:flex;flex-direction:column;gap:12px">
+        <div style="width:42px;height:42px;border-radius:12px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">SEO</div>
+        <div style="font-size:14px;line-height:1.5;color:rgba(243,242,242,.72)">Posicionamos tu web en Google: estructura, contenido, velocidad y datos estructurados.</div>
+      </div>
+      <div style="background:rgba(243,242,242,.05);border:1px solid rgba(243,242,242,.12);border-radius:18px;padding:clamp(20px,2vw,26px);display:flex;flex-direction:column;gap:12px">
+        <div style="width:42px;height:42px;border-radius:12px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.6 4.3 4.3 1.6-4.3 1.6L12 14.3l-1.6-4.3L6.1 8.4l4.3-1.6L12 2.5zM18.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4zM5.5 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"></path></svg></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">GEO</div>
+        <div style="font-size:14px;line-height:1.5;color:rgba(243,242,242,.72)">Optimización para buscadores de IA: que ChatGPT, Perplexity y Google AI te recomienden.</div>
+      </div>
+      <div style="background:rgba(243,242,242,.05);border:1px solid rgba(243,242,242,.12);border-radius:18px;padding:clamp(20px,2vw,26px);display:flex;flex-direction:column;gap:12px">
+        <div style="width:42px;height:42px;border-radius:12px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l3-4 3 2 4-6"></path></svg></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Analítica</div>
+        <div style="font-size:14px;line-height:1.5;color:rgba(243,242,242,.72)">Medimos visitas, origen y conversiones con GA4 para decidir con datos, no con corazonadas.</div>
+      </div>
+      <div style="background:rgba(243,242,242,.05);border:1px solid rgba(243,242,242,.12);border-radius:18px;padding:clamp(20px,2vw,26px);display:flex;flex-direction:column;gap:12px">
+        <div style="width:42px;height:42px;border-radius:12px;background:#D4FF00;color:#0D0D0D;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 3v18"></path><path d="M3 9h18"></path></svg></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Mapas de calor</div>
+        <div style="font-size:14px;line-height:1.5;color:rgba(243,242,242,.72)">Vemos dónde hacen clic y hasta dónde scrollean tus visitantes para subir la conversión.</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(243,242,242,.14);padding-top:clamp(20px,2.4vw,28px)">
+      <span style="font-size:15px;line-height:1.55;color:rgba(243,242,242,.8);max-width:620px">¿La prueba? <strong style="color:#F3F2F2">Esta misma web</strong> corre con analítica y SEO técnico — y puedes auditarla en vivo.</span>
+      <a href="/audita" style="display:flex;align-items:center;gap:10px;border:1.5px solid rgba(243,242,242,.5);color:#F3F2F2;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap">Audítala gratis <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- PROCESO -->
 <section id="proceso" data-screen-label="Proceso" style="padding:clamp(72px,10vw,128px) 0;border-bottom:2px solid #0D0D0D;scroll-margin-top:90px">
   <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:48px">

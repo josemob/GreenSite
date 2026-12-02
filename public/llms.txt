@@ -1,0 +1,36 @@
+# Greenpop Studio
+
+> Estudio de productos digitales en Venezuela y Latinoamérica. Diseñamos y desarrollamos webs y apps premium —rápidas, claras y hechas para vender— y optimizamos su crecimiento con SEO, GEO, analítica y mapas de calor. Lema: "Pixel-Perfect. Motion-Ready."
+
+Greenpop Studio está fundado por José Mobresú (diseñador de producto y desarrollador full stack). Trabaja con emprendedores y empresas de toda la región. El trabajo se cotiza a medida según el proyecto, con mantenimiento mensual opcional.
+
+## Qué hacemos
+
+- **Landing pages**: una página enfocada en convertir visitas en ventas; ideal para campañas y lanzamientos.
+- **Webs corporativas**: sitios profesionales con blog y panel editable.
+- **Tiendas online**: e-commerce con catálogo, pagos locales e internacionales y panel de pedidos.
+- **Apps móviles**: iOS y Android, de la idea a la publicación en las tiendas.
+- **Rediseño**: modernización de webs que no venden.
+
+## Optimización y crecimiento
+
+- **SEO**: posicionamiento en Google (estructura, contenido, velocidad y datos estructurados).
+- **GEO (Generative Engine Optimization)**: optimización para buscadores de IA como ChatGPT, Perplexity y Google AI Overviews.
+- **Analítica web**: medición de visitas, origen y conversiones con Google Analytics 4.
+- **Mapas de calor**: grabaciones y mapas de clics/scroll (Microsoft Clarity) para mejorar la conversión.
+
+La propia web de Greenpop usa analítica y SEO técnico, y ofrece una auditoría pública de velocidad y SEO.
+
+## Enlaces
+
+- Inicio: https://greenpop.studio
+- Auditoría gratis de tu web (velocidad, SEO, peso): https://greenpop.studio/audita
+- Portafolio: https://greenpop.studio/portafolio
+- Blog: https://greenpop.studio/blog
+- Contacto: https://greenpop.studio/#contacto
+
+## Contacto
+
+- Correo: mediagreenpop@gmail.com
+- WhatsApp: +58 412 817 2712
+- Ubicación: Venezuela y Latinoamérica (trabajo remoto en toda la región).
