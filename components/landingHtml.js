@@ -411,7 +411,7 @@ export default `<style data-gp-landing>
 </div>
 <div class="gpMobOnly" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 40px) / 3)),1fr));gap:20px;margin:56px 0 clamp(48px,6vw,80px)"><!--PF_MOBILE--></div>
 
-<section class="gpDeskOnly" id="gpPf" data-screen-label="Portafolio" style="position:relative;height:460vh;margin:56px 0 clamp(48px,6vw,80px);scroll-margin-top:0">
+<section class="gpDeskOnly" id="gpPf" data-screen-label="Portafolio" style="position:relative;height:460vh;margin:-40px 0 clamp(48px,6vw,80px);scroll-margin-top:0">
   <div style="position:sticky;top:16px;height:calc(100vh - 32px);border-radius:28px;overflow:hidden;background:#0D0D0D;color:#F3F2F2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);--pf-h:calc((100vh - 32px) * .72)">
     <div style="position:relative;display:flex;flex-direction:column;padding:clamp(32px,4vw,64px);gap:24px;min-width:0">
       <div style="position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)">
