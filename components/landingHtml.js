@@ -409,9 +409,9 @@ export default `<style data-gp-landing>
   <a class="gpMobOnly gph21" href="/portafolio" style="align-self:flex-start;display:flex;align-items:center;gap:12px;background:#0D0D0D;color:#F3F2F2;padding:14px 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none">Ver todo el portafolio <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a>
   
 </div>
-<div class="gpMobOnly" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 40px) / 3)),1fr));gap:20px;margin:clamp(32px,5vw,64px) 0 clamp(48px,6vw,80px)"><!--PF_MOBILE--></div>
+<div class="gpMobOnly" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 40px) / 3)),1fr));gap:20px;margin:clamp(16px,2vw,28px) 0 clamp(48px,6vw,80px)"><!--PF_MOBILE--></div>
 
-<section class="gpDeskOnly" id="gpPf" data-screen-label="Portafolio" style="position:relative;height:460vh;margin:clamp(40px,5vw,64px) 0 clamp(48px,6vw,80px);scroll-margin-top:0">
+<section class="gpDeskOnly" id="gpPf" data-screen-label="Portafolio" style="position:relative;height:460vh;margin:clamp(16px,2vw,28px) 0 clamp(48px,6vw,80px);scroll-margin-top:0">
   <div style="position:sticky;top:16px;height:calc(100vh - 32px);border-radius:28px;overflow:hidden;background:#0D0D0D;color:#F3F2F2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);--pf-h:calc((100vh - 32px) * .72)">
     <div style="position:relative;display:flex;flex-direction:column;padding:clamp(32px,4vw,64px);gap:24px;min-width:0">
       <div style="position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)">
