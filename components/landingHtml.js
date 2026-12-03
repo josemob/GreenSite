@@ -204,7 +204,7 @@ export default `<style data-gp-landing>
 <main style="max-width:calc(1440px + 2 * clamp(20px,4vw,48px));box-sizing:border-box;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
 <!-- SERVICIOS -->
-<section id="servicios" data-screen-label="Servicios" style="padding:clamp(72px,10vw,128px) 0;scroll-margin-top:24px">
+<section id="servicios" data-screen-label="Servicios" style="padding:clamp(72px,10vw,128px) 0 clamp(28px,4vw,52px);scroll-margin-top:24px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px)">
     <div style="display:flex;flex-direction:column;gap:20px;max-width:720px">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Lo que hacemos</div>
