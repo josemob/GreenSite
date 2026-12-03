@@ -204,7 +204,7 @@ export default `<style data-gp-landing>
 <main style="max-width:calc(1440px + 2 * clamp(20px,4vw,48px));box-sizing:border-box;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
 <!-- SERVICIOS -->
-<section id="servicios" data-screen-label="Servicios" style="padding:clamp(72px,10vw,128px) 0 clamp(28px,4vw,52px);scroll-margin-top:24px">
+<section id="servicios" data-screen-label="Servicios" style="padding:clamp(48px,6vw,76px) 0;scroll-margin-top:24px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px)">
     <div style="display:flex;flex-direction:column;gap:20px;max-width:720px">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Lo que hacemos</div>
@@ -287,7 +287,7 @@ export default `<style data-gp-landing>
 
 <!-- OPTIMIZACIÓN Y CRECIMIENTO -->
 <style>#crecimiento .gpStickyCol{position:sticky;top:clamp(96px,14vh,150px)}@media(max-width:860px){#crecimiento .gpStickyCol{position:static;top:auto}}</style>
-<section id="crecimiento" data-screen-label="Crecimiento" style="padding:clamp(8px,1.5vw,24px) 0 clamp(72px,10vw,128px);scroll-margin-top:90px">
+<section id="crecimiento" data-screen-label="Crecimiento" style="padding:clamp(48px,6vw,76px) 0;scroll-margin-top:90px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,80px);align-items:start">
     <div class="gpStickyCol" style="display:flex;flex-direction:column;gap:22px;align-self:start">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Optimización y crecimiento</div>
@@ -321,7 +321,7 @@ export default `<style data-gp-landing>
 </section>
 
 <!-- PROCESO -->
-<section id="proceso" data-screen-label="Proceso" style="padding:clamp(72px,10vw,128px) 0;border-bottom:2px solid #0D0D0D;scroll-margin-top:90px">
+<section id="proceso" data-screen-label="Proceso" style="padding:clamp(48px,6vw,76px) 0;border-bottom:2px solid #0D0D0D;scroll-margin-top:90px">
   <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:48px">
     <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Cómo trabajamos</div>
     <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Un proceso claro,</span><span style="display:block;font-weight:300">sin sorpresas.</span></h2>
@@ -428,7 +428,7 @@ export default `<style data-gp-landing>
 
 
 <!-- TESTIMONIOS -->
-<section data-screen-label="Testimonios" style="padding:clamp(72px,10vw,128px) 0;border-bottom:2px solid #0D0D0D">
+<section data-screen-label="Testimonios" style="padding:clamp(48px,6vw,76px) 0;border-bottom:2px solid #0D0D0D">
   <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:56px">
     <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Testimonios</div>
     <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Negocios que ya</span><span style="display:block;font-weight:300">dieron el paso.</span></h2>
@@ -575,7 +575,7 @@ export default `<style data-gp-landing>
 </section>
 
 <!-- BLOG -->
-<section id="blog" data-screen-label="Blog" style="padding:clamp(72px,10vw,128px) 0 0">
+<section id="blog" data-screen-label="Blog" style="padding:clamp(48px,6vw,76px) 0 0">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px)">
     <div style="display:flex;flex-direction:column;gap:20px">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Blog</div>
@@ -587,7 +587,7 @@ export default `<style data-gp-landing>
 </section>
 
 <!-- FAQ -->
-<section data-screen-label="FAQ" style="padding:clamp(72px,10vw,128px) 0">
+<section data-screen-label="FAQ" style="padding:clamp(48px,6vw,76px) 0">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px)">
   <div style="display:flex;flex-direction:column;gap:20px">
     <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Preguntas frecuentes</div>
