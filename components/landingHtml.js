@@ -287,7 +287,7 @@ export default `<style data-gp-landing>
 
 <!-- OPTIMIZACIÓN Y CRECIMIENTO -->
 <style>#crecimiento .gpStickyCol{position:sticky;top:clamp(96px,14vh,150px)}@media(max-width:860px){#crecimiento .gpStickyCol{position:static;top:auto}}</style>
-<section id="crecimiento" data-screen-label="Crecimiento" style="padding:clamp(72px,10vw,128px) 0;scroll-margin-top:90px">
+<section id="crecimiento" data-screen-label="Crecimiento" style="padding:clamp(8px,1.5vw,24px) 0 clamp(72px,10vw,128px);scroll-margin-top:90px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,80px);align-items:start">
     <div class="gpStickyCol" style="display:flex;flex-direction:column;gap:22px;align-self:start">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Optimización y crecimiento</div>
