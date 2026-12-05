@@ -264,22 +264,161 @@ export default function LandingGP({ html }) {
       io.observe(v); D.push(() => io.disconnect())
     }
 
-    // ---- testimonios marquee ----
+    // ---- testimonios (slider limpio con drag, wheel, clic lateral y ~10% peek) ----
     let tstRaf
     function initTst() {
-      const wrap = document.getElementById('gpTst'), tr = wrap && $('[data-tst-track]', wrap)
-      if (!tr || tr.children.length < 3) return retry(initTst)
-      let x = 0, last = performance.now(), speed = 40, target = 40
-      on(wrap, 'mouseenter', () => { target = 0 }); on(wrap, 'mouseleave', () => { target = 40 })
-      const step = now => {
-        const dt = Math.min(64, now - last) / 1000; last = now
-        speed += (target - speed) * Math.min(1, dt * 4)
-        const third = tr.scrollWidth / 3
-        x -= speed * dt; if (third && -x >= third) x += third
-        tr.style.transform = 'translate3d(' + x + 'px,0,0)'
-        tstRaf = requestAnimationFrame(step)
+      const wrap = document.getElementById('gpTst'), track = wrap && $('[data-tst-track]', wrap)
+      const orig = track ? $$('[data-tst-card]', track) : []
+      if (orig.length < 3) return retry(initTst)
+      const N = orig.length
+      if (!track.dataset.cloned) {
+        track.dataset.cloned = '1'
+        const pre1 = orig[N - 2].cloneNode(true), pre2 = orig[N - 1].cloneNode(true)
+        const post1 = orig[0].cloneNode(true), post2 = orig[1].cloneNode(true)
+        ;[pre1, pre2, post1, post2].forEach(c => { c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-tst-clone', '') })
+        track.insertBefore(pre2, orig[0])
+        track.insertBefore(pre1, pre2)
+        track.appendChild(post1)
+        track.appendChild(post2)
+        D.push(() => { $$('[data-tst-clone]', track).forEach(c => c.remove()); delete track.dataset.cloned })
       }
-      tstRaf = requestAnimationFrame(step)
+      const cards = $$('[data-tst-card]', track)
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      let pos = 2, paused = false, inView = true
+      const baseX = (p) => {
+        const c = cards[p]
+        return c ? wrap.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2) : 0
+      }
+      const render = (anim) => {
+        if (!cards[pos]) return
+        if (!anim || reduce) {
+          track.style.transition = 'none'
+          cards.forEach(el => { el.style.transition = 'none' })
+        }
+        track.style.transform = 'translate3d(' + baseX(pos) + 'px,0,0)'
+        cards.forEach((el, i) => {
+          const act = i === pos
+          el.style.opacity = act ? '1' : '.46'
+          el.style.transform = act ? 'scale(1)' : 'scale(.97)'
+          el.style.cursor = act ? 'grab' : 'pointer'
+          const nav = $('[data-tst-nav]', el)
+          if (nav) {
+            if (!anim || reduce) nav.style.transition = 'none'
+            nav.style.opacity = act ? '1' : '0'
+            nav.style.pointerEvents = act ? 'auto' : 'none'
+          }
+        })
+        if (!anim || reduce) {
+          track.offsetHeight
+          track.style.transition = ''
+          cards.forEach(el => {
+            el.style.transition = ''
+            const nav = $('[data-tst-nav]', el)
+            if (nav) nav.style.transition = ''
+          })
+        }
+      }
+      const normalize = () => {
+        if (pos >= 2 + N) { pos -= N; render(false) }
+        else if (pos < 2) { pos += N; render(false) }
+      }
+      const move = (dir) => {
+        normalize()
+        pos += dir
+        render(true)
+      }
+      on(track, 'transitionend', (e) => {
+        if (e.target !== track) return
+        normalize()
+      })
+      // Flechas dentro de las tarjetas + drag con mouse o touch en tiempo real
+      on(wrap, 'click', e => {
+        const prevBtn = e.target && e.target.closest && e.target.closest('[data-tst-prev]')
+        const nextBtn = e.target && e.target.closest && e.target.closest('[data-tst-next]')
+        if (prevBtn) { e.stopPropagation(); move(-1); resetAuto() }
+        else if (nextBtn) { e.stopPropagation(); move(1); resetAuto() }
+      })
+      let dragging = false, startX = 0, startY = 0, startTrackX = 0, prevX = 0, prevT = 0, vx = 0, maxDx = 0, locked = null
+      on(wrap, 'dragstart', e => e.preventDefault())
+      on(wrap, 'pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return
+        if (e.target && e.target.closest && e.target.closest('[data-tst-prev],[data-tst-next]')) return
+        normalize()
+        dragging = true; locked = null; paused = true
+        startX = prevX = e.clientX; startY = e.clientY
+        prevT = performance.now(); vx = 0; maxDx = 0
+        startTrackX = baseX(pos)
+        wrap.classList.add('is-dragging')
+      })
+      on(window, 'pointermove', e => {
+        if (!dragging) return
+        const dx = e.clientX - startX, dy = e.clientY - startY
+        if (!locked) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return
+          locked = e.pointerType === 'mouse' || Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'
+          if (locked === 'y') { dragging = false; wrap.classList.remove('is-dragging'); paused = false; return }
+          track.style.transition = 'none'
+          cards.forEach(el => { el.style.transition = 'none'; el.style.cursor = 'grabbing' })
+        }
+        maxDx = Math.max(maxDx, Math.abs(dx))
+        const now = performance.now(), dt = Math.max(1, now - prevT)
+        vx = (e.clientX - prevX) / dt; prevX = e.clientX; prevT = now
+        track.style.transform = 'translate3d(' + (startTrackX + dx) + 'px,0,0)'
+        const stepW = Math.max(1, Math.abs(baseX(2) - baseX(3)))
+        const prog = Math.max(-1, Math.min(1, -dx / stepW))
+        const inc = prog > 0 ? pos + 1 : pos - 1
+        cards.forEach((el, i) => {
+          if (i === pos) { el.style.opacity = String(1 - Math.abs(prog) * .54); el.style.transform = 'scale(' + (1 - Math.abs(prog) * .03) + ')' }
+          else if (i === inc) { el.style.opacity = String(.46 + Math.abs(prog) * .54); el.style.transform = 'scale(' + (.97 + Math.abs(prog) * .03) + ')' }
+          else { el.style.opacity = '.46'; el.style.transform = 'scale(.97)' }
+        })
+      })
+      const endDrag = (e) => {
+        if (!dragging) return
+        dragging = false
+        wrap.classList.remove('is-dragging')
+        track.style.transition = ''
+        cards.forEach(el => { el.style.transition = '' })
+        const dx = e.clientX - startX
+        if (!locked && maxDx < 6) {
+          const card = e.target && e.target.closest && e.target.closest('[data-tst-card]')
+          const idx = card ? cards.indexOf(card) : -1
+          if (idx === pos - 1) move(-1)
+          else if (idx === pos + 1) move(1)
+        } else if (locked === 'x') {
+          if (dx < -55 || (dx < -15 && vx < -0.32)) pos += 1
+          else if (dx > 55 || (dx > 15 && vx > 0.32)) pos -= 1
+          render(true)
+        }
+        paused = false
+        resetAuto()
+      }
+      on(window, 'pointerup', endDrag)
+      on(window, 'pointercancel', endDrag)
+      // Swipe horizontal con trackpad (wheel deltaX)
+      let wheelLock = 0
+      on(wrap, 'wheel', e => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 18) return
+        e.preventDefault()
+        const now = performance.now()
+        if (now - wheelLock < 550) return
+        wheelLock = now
+        move(e.deltaX > 0 ? 1 : -1)
+        resetAuto()
+      }, { passive: false })
+      let autoId
+      const resetAuto = () => {
+        clearInterval(autoId)
+        if (!reduce) autoId = setInterval(() => { if (!paused && inView && !dragging) move(1) }, 6500)
+      }
+      D.push(() => clearInterval(autoId))
+      on(wrap, 'mouseenter', () => { paused = true })
+      on(wrap, 'mouseleave', () => { if (!dragging) paused = false })
+      const io = new IntersectionObserver(es => { inView = es.some(e => e.isIntersecting) }, { threshold: 0.2 })
+      io.observe(wrap); D.push(() => io.disconnect())
+      on(window, 'resize', () => render(false))
+      render(false)
+      resetAuto()
     }
 
     // ---- portafolio pinned ----
@@ -516,10 +655,9 @@ export default function LandingGP({ html }) {
       if (seqIO) seqIO.disconnect()
       if (seqVs) seqVs.forEach(v => { v.onended = null })
       flapT.forEach(clearTimeout)
-      if (blobUrl) URL.revokeObjectURL(blobUrl)
       document.documentElement.style.overflow = ''
     }
-  }, [])
+  }, [html])
 
   return <div dangerouslySetInnerHTML={{ __html: html }} />
 }

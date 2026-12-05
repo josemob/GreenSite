@@ -1,4 +1,6 @@
 export default `<style data-gp-landing>
+#gp-root{--gp-sec:clamp(82px,10.26vw,130px);--gp-head:clamp(36px,4.5vw,56px)}
+#gp-root section{padding:0}
 #gp-root a{color:#0D0D0D;text-decoration:none}
 #gp-root a:hover{color:#0D0D0D;text-decoration:underline}
 #gp-root ::selection{background:#D4FF00;color:#0D0D0D}
@@ -7,9 +9,15 @@ export default `<style data-gp-landing>
 @media(max-width:1180px){:root{--gpd:none;--gpm:flex;--gpfoot:1 / -1}}
 @media(min-width:1181px){.gpMobOnly{display:none!important}}
 @media(max-width:1180px){.gpDeskOnly{display:none!important}}
-@media(min-width:1181px){#gpHero{padding-top:32px!important}}
+@media(min-width:1181px){#gpHero{padding-top:32px!important;padding-bottom:40px!important}}
 @media(max-width:1180px){#gpHero .gpHeroWrap{position:static!important;height:auto!important;min-height:0!important;display:block!important}}
 @media(max-width:1180px){#gpHero .gpHeroVid{height:auto!important;width:100%!important}}
+@media(min-width:768px){#gpProb{margin-bottom:calc(var(--gp-sec) - (40vh - min(210px,24vh) - 26px))}#servicios{padding-top:0!important}}
+#gpTst{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#gpTst.is-dragging{cursor:grabbing}
+#gpTst [data-tst-card]{flex:0 0 80%;width:80%;box-sizing:border-box;transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+@media(max-width:680px){#gpTst [data-tst-card]{flex:0 0 82%;width:82%}}
+#gpTst .gpTstBtn:hover{background:#D4FF00!important;border-color:#D4FF00!important;color:#0D0D0D!important}
 #gp-root .gph1:hover{color:#0D0D0D!important;text-decoration:none!important}
 #gp-root .gph2:hover{color:#0D0D0D!important;text-decoration:none!important}
 #gp-root .gph3:hover{color:#0D0D0D!important;text-decoration:none!important}
@@ -83,7 +91,7 @@ export default `<style data-gp-landing>
 </div>
 
 <!-- HERO -->
-<section id="gpHero" data-screen-label="Hero" style="position:relative;padding-top:0;padding-bottom:40px">
+<section id="gpHero" data-screen-label="Hero" style="position:relative;padding-top:0;padding-bottom:var(--gp-sec)">
 <div class="gpHeroWrap" style="position:sticky;top:0;height:100vh;display:flex;align-items:center">
 <div style="width:100%;max-width:1680px;margin:0 auto;padding:0 clamp(20px,2.2vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:40px">
   <div style="position:relative;z-index:2;flex:1 1 0%;min-width:300px;display:flex;flex-direction:column;justify-content:flex-start;gap:32px;padding:14px 0 8px;pointer-events:none">
@@ -116,7 +124,7 @@ export default `<style data-gp-landing>
 </section>
 
 <!-- STATS -->
-<section id="stats" data-screen-label="Stats" style="background:#E4E4E4;padding:clamp(72px,9vw,128px) clamp(20px,4vw,48px)">
+<section id="stats" data-screen-label="Stats" style="background:#E4E4E4;padding:var(--gp-sec) clamp(20px,4vw,48px)">
   <div style="max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;row-gap:clamp(48px,6vw,96px);align-items:center">
     <div style="flex:1 1 60%;min-width:min(100%,440px);box-sizing:border-box;padding-right:clamp(0px,3vw,48px);display:flex;flex-direction:column;gap:24px">
       <div style="display:flex;flex-direction:column;gap:24px;width:fit-content;max-width:100%">
@@ -163,9 +171,9 @@ export default `<style data-gp-landing>
 </section>
 
 <!-- PROBLEMA -->
-<section id="gpProb" data-screen-label="Problema" style="position:relative;height:340vh;background:#F3F2F2;color:#0D0D0D">
+<section id="gpProb" data-screen-label="Problema" style="position:relative;height:340vh;padding:0;background:transparent;color:#0D0D0D">
   <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column">
-    <div style="width:100%;max-width:calc(1440px + 2 * clamp(20px,4vw,48px));margin:0 auto;box-sizing:border-box;padding:clamp(40px,7vh,88px) clamp(20px,4vw,48px) 0;display:flex;flex-direction:column;gap:18px;position:relative;z-index:3;pointer-events:none">
+    <div style="width:100%;max-width:calc(1440px + 2 * clamp(20px,4vw,48px));margin:0 auto;box-sizing:border-box;padding:var(--gp-sec) clamp(20px,4vw,48px) 0;display:flex;flex-direction:column;gap:18px;position:relative;z-index:3;pointer-events:none">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0D0D0D">El problema</div>
       <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.6vw,68px);line-height:.98;font-weight:700;letter-spacing:-.035em;max-width:none;text-wrap:balance"><span style="display:block;font-weight:700">Tu web actual podría estar</span><span style="display:block;font-weight:300">costándote clientes.</span></h2>
     </div>
@@ -201,11 +209,11 @@ export default `<style data-gp-landing>
   </div>
 </section>
 
-<main style="max-width:calc(1440px + 2 * clamp(20px,4vw,48px));box-sizing:border-box;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+<main style="position:relative;z-index:4;max-width:calc(1440px + 2 * clamp(20px,4vw,48px));box-sizing:border-box;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
 <!-- SERVICIOS -->
-<section id="servicios" data-screen-label="Servicios" style="padding:clamp(48px,6vw,76px) 0;scroll-margin-top:24px">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px)">
+<section id="servicios" data-screen-label="Servicios" style="padding:var(--gp-sec) 0;scroll-margin-top:80px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:var(--gp-head)">
     <div style="display:flex;flex-direction:column;gap:20px;max-width:720px">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Lo que hacemos</div>
       <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Elige lo que tu negocio</span><span style="display:block;font-weight:300">necesita hoy.</span></h2>
@@ -287,7 +295,7 @@ export default `<style data-gp-landing>
 
 <!-- OPTIMIZACIÓN Y CRECIMIENTO -->
 <style>#crecimiento .gpStickyCol{position:sticky;top:clamp(96px,14vh,150px)}@media(max-width:860px){#crecimiento .gpStickyCol{position:static;top:auto}}</style>
-<section id="crecimiento" data-screen-label="Crecimiento" style="padding:clamp(48px,6vw,76px) 0;scroll-margin-top:90px">
+<section id="crecimiento" data-screen-label="Crecimiento" style="padding:0 0 var(--gp-sec);scroll-margin-top:90px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,80px);align-items:start">
     <div class="gpStickyCol" style="display:flex;flex-direction:column;gap:22px;align-self:start">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Optimización y crecimiento</div>
@@ -321,8 +329,8 @@ export default `<style data-gp-landing>
 </section>
 
 <!-- PROCESO -->
-<section id="proceso" data-screen-label="Proceso" style="padding:clamp(48px,6vw,76px) 0;border-bottom:2px solid #0D0D0D;scroll-margin-top:90px">
-  <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:48px">
+<section id="proceso" data-screen-label="Proceso" style="padding:0 0 var(--gp-sec);scroll-margin-top:90px">
+  <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:var(--gp-head)">
     <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Cómo trabajamos</div>
     <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Un proceso claro,</span><span style="display:block;font-weight:300">sin sorpresas.</span></h2>
   </div>
@@ -381,7 +389,7 @@ export default `<style data-gp-landing>
 </main>
 
 <!-- IMPACTO -->
-<section data-screen-label="Impacto" data-rv-root="" style="background:#090909;color:#F3F2F2;padding:clamp(88px,12vw,160px) clamp(20px,4vw,48px);overflow:hidden">
+<section data-screen-label="Impacto" data-rv-root="" style="background:#090909;color:#F3F2F2;padding:clamp(88px,11vw,140px) clamp(20px,4vw,48px);overflow:hidden">
   <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(36px,4vw,56px)">
     <div style="position:relative;width:fit-content;max-width:100%;margin:0 auto;padding-right:clamp(40px,8vw,140px)">
       <h2 style="position:relative;z-index:1;font-family:'Outfit',sans-serif;margin:0;display:flex;flex-direction:column;font-size:clamp(49px,9.5vw,152px);line-height:.86;font-weight:300;letter-spacing:-.05em;white-space:nowrap;color:#F3F2F2">
@@ -403,15 +411,15 @@ export default `<style data-gp-landing>
 <main style="max-width:calc(1440px + 2 * clamp(20px,4vw,48px));box-sizing:border-box;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
 <!-- PORTAFOLIO -->
-<div id="portafolio" style="display:flex;flex-direction:column;gap:20px;padding-top:clamp(72px,10vw,128px);scroll-margin-top:-40px">
+<div id="portafolio" style="display:flex;flex-direction:column;gap:20px;padding-top:var(--gp-sec);scroll-margin-top:24px">
   <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Portafolio</div>
   <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Proyectos que</span><span style="display:block;font-weight:300">ya están vendiendo.</span></h2>
   <a class="gpMobOnly gph21" href="/portafolio" style="align-self:flex-start;display:flex;align-items:center;gap:12px;background:#0D0D0D;color:#F3F2F2;padding:14px 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none">Ver todo el portafolio <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a>
   
 </div>
-<div class="gpMobOnly" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 40px) / 3)),1fr));gap:20px;margin:56px 0 clamp(48px,6vw,80px)"><!--PF_MOBILE--></div>
+<div class="gpMobOnly" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 40px) / 3)),1fr));gap:20px;margin:var(--gp-head) 0 0"><!--PF_MOBILE--></div>
 
-<section class="gpDeskOnly" id="gpPf" data-screen-label="Portafolio" style="position:relative;height:460vh;margin:-40px 0 clamp(48px,6vw,80px);scroll-margin-top:0">
+<section class="gpDeskOnly" id="gpPf" data-screen-label="Portafolio" style="position:relative;height:460vh;padding:0;margin:var(--gp-head) 0 0;scroll-margin-top:0">
   <div style="position:sticky;top:16px;height:calc(100vh - 32px);border-radius:28px;overflow:hidden;background:#0D0D0D;color:#F3F2F2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);--pf-h:calc((100vh - 32px) * .72)">
     <div style="position:relative;display:flex;flex-direction:column;padding:clamp(32px,4vw,64px);gap:24px;min-width:0">
       <div style="position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)">
@@ -428,155 +436,73 @@ export default `<style data-gp-landing>
 
 
 <!-- TESTIMONIOS -->
-<section data-screen-label="Testimonios" style="padding:clamp(48px,6vw,76px) 0;border-bottom:2px solid #0D0D0D">
-  <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:56px">
+<section data-screen-label="Testimonios" style="padding:var(--gp-sec) 0 0">
+  <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:var(--gp-head)">
     <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Testimonios</div>
     <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Negocios que ya</span><span style="display:block;font-weight:300">dieron el paso.</span></h2>
   </div>
-  <div id="gpTst" style="margin:0 calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)">
-    <div data-tst-track="" style="display:flex;gap:20px;width:max-content;padding:4px 0;will-change:transform">
-      
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">CM</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Carla M.</span>
-              <span style="font-size:16px;color:#3A3836">Clínica estética, Caracas</span>
+  <div id="gpTst" style="margin:0 calc(50% - 50vw);overflow-x:clip">
+    <div data-tst-track="" style="position:relative;display:flex;gap:clamp(14px,1.8vw,24px);align-items:stretch;transform:translate3d(10%,0,0);transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform">
+      <figure data-tst-card="" style="margin:0;background:#FFFFFF;border-radius:28px;border:1px solid rgba(13,13,13,.05);box-shadow:0 20px 52px rgba(13,13,13,.06);padding:clamp(28px,3.4vw,46px) clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,2.8vw,34px)">
+        <blockquote style="margin:0;max-width:780px;font-family:'Outfit',sans-serif;font-size:clamp(18px,1.75vw,25px);line-height:1.42;font-weight:400;letter-spacing:-.018em;color:#0D0D0D;text-wrap:pretty">“En el primer mes empezamos a recibir citas por la web. Antes solo llegaban por recomendación.”</blockquote>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <figcaption style="display:flex;align-items:center;gap:14px">
+            <div style="width:48px;height:48px;border-radius:999px;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.02em;flex:none">CM</div>
+            <div style="display:flex;flex-direction:column;align-items:flex-start;min-width:0">
+              <span style="background:#F3F2F2;color:#0D0D0D;font-weight:600;font-size:14px;line-height:1.25;padding:5px 12px;border-radius:8px">Carla M.</span>
+              <span style="width:10px;height:3px;background:#F3F2F2;margin-left:12px"></span>
+              <span style="background:#F3F2F2;color:#3A3836;font-weight:400;font-size:14px;line-height:1.25;padding:5px 12px;border-radius:8px">Clínica estética · Caracas</span>
             </div>
           </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“En el primer mes empezamos a recibir citas por la web. Antes solo llegaban por recomendación.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
+          <div data-tst-nav="" style="display:flex;align-items:center;gap:8px;margin-left:auto;transition:opacity .35s ease">
+            <button type="button" class="gpTstBtn" data-tst-prev="" aria-label="Testimonio anterior" style="width:42px;height:42px;border-radius:999px;border:1px solid rgba(13,13,13,.12);background:#F3F2F2;color:#0D0D0D;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
+            <button type="button" class="gpTstBtn" data-tst-next="" aria-label="Siguiente testimonio" style="width:42px;height:42px;border-radius:999px;border:1px solid #0D0D0D;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
           </div>
-        </figure>
-      
+        </div>
+      </figure>
 
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">AL</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Andrés L.</span>
-              <span style="font-size:16px;color:#3A3836">Distribuidora, Valencia</span>
+      <figure data-tst-card="" style="margin:0;background:#FFFFFF;border-radius:28px;border:1px solid rgba(13,13,13,.05);box-shadow:0 20px 52px rgba(13,13,13,.06);padding:clamp(28px,3.4vw,46px) clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,2.8vw,34px)">
+        <blockquote style="margin:0;max-width:780px;font-family:'Outfit',sans-serif;font-size:clamp(18px,1.75vw,25px);line-height:1.42;font-weight:400;letter-spacing:-.018em;color:#0D0D0D;text-wrap:pretty">“Entendieron mi negocio en una llamada. La tienda quedó lista antes de lo que prometieron.”</blockquote>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <figcaption style="display:flex;align-items:center;gap:14px">
+            <div style="width:48px;height:48px;border-radius:999px;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.02em;flex:none">AL</div>
+            <div style="display:flex;flex-direction:column;align-items:flex-start;min-width:0">
+              <span style="background:#F3F2F2;color:#0D0D0D;font-weight:600;font-size:14px;line-height:1.25;padding:5px 12px;border-radius:8px">Andrés L.</span>
+              <span style="width:10px;height:3px;background:#F3F2F2;margin-left:12px"></span>
+              <span style="background:#F3F2F2;color:#3A3836;font-weight:400;font-size:14px;line-height:1.25;padding:5px 12px;border-radius:8px">Distribuidora · Valencia</span>
             </div>
           </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“Entendieron mi negocio en una llamada. La tienda quedó lista antes de lo que prometieron.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
+          <div data-tst-nav="" style="display:flex;align-items:center;gap:8px;margin-left:auto;transition:opacity .35s ease">
+            <button type="button" class="gpTstBtn" data-tst-prev="" aria-label="Testimonio anterior" style="width:42px;height:42px;border-radius:999px;border:1px solid rgba(13,13,13,.12);background:#F3F2F2;color:#0D0D0D;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
+            <button type="button" class="gpTstBtn" data-tst-next="" aria-label="Siguiente testimonio" style="width:42px;height:42px;border-radius:999px;border:1px solid #0D0D0D;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
           </div>
-        </figure>
-      
+        </div>
+      </figure>
 
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">JR</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Julia R.</span>
-              <span style="font-size:16px;color:#3A3836">Consultora, Bogotá</span>
+      <figure data-tst-card="" style="margin:0;background:#FFFFFF;border-radius:28px;border:1px solid rgba(13,13,13,.05);box-shadow:0 20px 52px rgba(13,13,13,.06);padding:clamp(28px,3.4vw,46px) clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,2.8vw,34px)">
+        <blockquote style="margin:0;max-width:780px;font-family:'Outfit',sans-serif;font-size:clamp(18px,1.75vw,25px);line-height:1.42;font-weight:400;letter-spacing:-.018em;color:#0D0D0D;text-wrap:pretty">“Por fin tengo una web que me da orgullo compartir. Y mis clientes lo notan.”</blockquote>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <figcaption style="display:flex;align-items:center;gap:14px">
+            <div style="width:48px;height:48px;border-radius:999px;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.02em;flex:none">JR</div>
+            <div style="display:flex;flex-direction:column;align-items:flex-start;min-width:0">
+              <span style="background:#F3F2F2;color:#0D0D0D;font-weight:600;font-size:14px;line-height:1.25;padding:5px 12px;border-radius:8px">Julia R.</span>
+              <span style="width:10px;height:3px;background:#F3F2F2;margin-left:12px"></span>
+              <span style="background:#F3F2F2;color:#3A3836;font-weight:400;font-size:14px;line-height:1.25;padding:5px 12px;border-radius:8px">Consultora · Bogotá</span>
             </div>
           </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“Por fin tengo una web que me da orgullo compartir. Y mis clientes lo notan.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
+          <div data-tst-nav="" style="display:flex;align-items:center;gap:8px;margin-left:auto;transition:opacity .35s ease">
+            <button type="button" class="gpTstBtn" data-tst-prev="" aria-label="Testimonio anterior" style="width:42px;height:42px;border-radius:999px;border:1px solid rgba(13,13,13,.12);background:#F3F2F2;color:#0D0D0D;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
+            <button type="button" class="gpTstBtn" data-tst-next="" aria-label="Siguiente testimonio" style="width:42px;height:42px;border-radius:999px;border:1px solid #0D0D0D;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
           </div>
-        </figure>
-      
-
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">CM</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Carla M.</span>
-              <span style="font-size:16px;color:#3A3836">Clínica estética, Caracas</span>
-            </div>
-          </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“En el primer mes empezamos a recibir citas por la web. Antes solo llegaban por recomendación.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
-          </div>
-        </figure>
-      
-
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">AL</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Andrés L.</span>
-              <span style="font-size:16px;color:#3A3836">Distribuidora, Valencia</span>
-            </div>
-          </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“Entendieron mi negocio en una llamada. La tienda quedó lista antes de lo que prometieron.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
-          </div>
-        </figure>
-      
-
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">JR</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Julia R.</span>
-              <span style="font-size:16px;color:#3A3836">Consultora, Bogotá</span>
-            </div>
-          </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“Por fin tengo una web que me da orgullo compartir. Y mis clientes lo notan.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
-          </div>
-        </figure>
-      
-
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">CM</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Carla M.</span>
-              <span style="font-size:16px;color:#3A3836">Clínica estética, Caracas</span>
-            </div>
-          </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“En el primer mes empezamos a recibir citas por la web. Antes solo llegaban por recomendación.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
-          </div>
-        </figure>
-      
-
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">AL</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Andrés L.</span>
-              <span style="font-size:16px;color:#3A3836">Distribuidora, Valencia</span>
-            </div>
-          </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“Entendieron mi negocio en una llamada. La tienda quedó lista antes de lo que prometieron.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
-          </div>
-        </figure>
-      
-
-        <figure style="margin:0;width:clamp(300px,36vw,560px);min-height:300px;box-sizing:border-box;flex:none;display:flex;flex-direction:column;gap:28px;background:#E4E4E4;border-radius:22px;padding:clamp(24px,2.4vw,36px)">
-          <figcaption style="display:flex;align-items:center;gap:16px">
-            <div style="position:relative;width:56px;height:56px;border-radius:999px;overflow:hidden;background:#0D0D0D;color:#D4FF00;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none"><image-slot style="position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;border-radius:999px">JR</image-slot></div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Julia R.</span>
-              <span style="font-size:16px;color:#3A3836">Consultora, Bogotá</span>
-            </div>
-          </figcaption>
-          <blockquote style="margin:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:400;color:#0D0D0D;text-wrap:pretty">“Por fin tengo una web que me da orgullo compartir. Y mis clientes lo notan.”</blockquote>
-          <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(13,13,13,.12);display:flex;align-items:center">
-            <div style="width:120px;height:36px;position:relative"><image-slot style="position:absolute;inset:0;display:block;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(13,13,13,.04);color:rgba(243,242,242,.28);font-size:12px;text-align:center;padding:10px;box-sizing:border-box"></image-slot></div>
-          </div>
-        </figure>
-      
+        </div>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- BLOG -->
-<section id="blog" data-screen-label="Blog" style="padding:clamp(48px,6vw,76px) 0 0">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px)">
+<section id="blog" data-screen-label="Blog" style="padding:var(--gp-sec) 0 0">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:var(--gp-head)">
     <div style="display:flex;flex-direction:column;gap:20px">
       <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Blog</div>
       <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Ideas para vender más,</span><span style="display:block;font-weight:300">sin tecnicismos.</span></h2>
@@ -587,8 +513,8 @@ export default `<style data-gp-landing>
 </section>
 
 <!-- FAQ -->
-<section data-screen-label="FAQ" style="padding:clamp(48px,6vw,76px) 0">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px)">
+<section data-screen-label="FAQ" style="padding:var(--gp-sec) 0 0">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:var(--gp-head)">
   <div style="display:flex;flex-direction:column;gap:20px">
     <div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Preguntas frecuentes</div>
     <h2 style="font-family:'Outfit',sans-serif;margin:0;font-size:clamp(36px,4.4vw,60px);line-height:.98;font-weight:700;letter-spacing:-.03em;text-wrap:balance"><span style="display:block;font-weight:700">Lo que casi</span><span style="display:block;font-weight:300">todos preguntan.</span></h2>
@@ -666,7 +592,7 @@ export default `<style data-gp-landing>
 </main>
 
 <!-- CONTACTO -->
-<section id="contacto" data-screen-label="Contacto" style="background:#F3F2F2;color:#0D0D0D;padding:clamp(48px,6vw,80px) clamp(12px,1.4vw,20px);scroll-margin-top:0">
+<section id="contacto" data-screen-label="Contacto" style="background:#F3F2F2;color:#0D0D0D;padding:var(--gp-sec) clamp(12px,1.4vw,20px) calc(var(--gp-sec) - 10px);scroll-margin-top:0">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(12px,1.4vw,24px);align-items:stretch;max-width:1440px;margin:0 auto">
     <div style="position:relative;min-height:clamp(420px,50vw,760px);border-radius:28px;overflow:hidden;background:#3A3A36">
       <img src="/assets/contact-call.jpg" alt="" style="position:absolute;inset:-32px;width:calc(100% + 64px);height:calc(100% + 64px);object-fit:cover;object-position:center;filter:blur(6px);transform:scale(1.04)"></img>
