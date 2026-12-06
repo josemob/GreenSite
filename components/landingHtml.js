@@ -13,8 +13,7 @@ export default `<style data-gp-landing>
 @media(max-width:1180px){#gpHero .gpHeroWrap{position:static!important;height:auto!important;min-height:0!important;display:block!important}}
 @media(max-width:1180px){#gpHero .gpHeroVid{height:auto!important;width:100%!important}}
 @media(min-width:768px){#gpProb{margin-bottom:calc(var(--gp-sec) - (40vh - min(210px,24vh) - 26px))}#servicios{padding-top:0!important}}
-#gpTst{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-#gpTst.is-dragging{cursor:grabbing}
+#gpTst{cursor:default;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 #gpTst [data-tst-card]{flex:0 0 80%;width:80%;box-sizing:border-box;transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1)}
 @media(max-width:680px){#gpTst [data-tst-card]{flex:0 0 82%;width:82%}}
 #gpTst .gpTstBtn:hover{background:#D4FF00!important;border-color:#D4FF00!important;color:#0D0D0D!important}
@@ -655,7 +654,7 @@ export default `<style data-gp-landing>
     <div style="display:flex;flex-direction:column;gap:20px;grid-column:var(--gpfoot,span 2);min-width:0;max-width:420px">
       <img src="/assets/greenpop-white.svg" alt="Greenpop Studio" style="height:clamp(56px,6vw,84px);width:auto;align-self:flex-start"></img>
       <div style="display:flex;gap:18px;font-size:15px;flex-wrap:wrap">
-        <a class="gph30" href="#" style="display:flex;align-items:center;gap:8px;color:#F3F2F2;text-decoration:none">Instagram</a><a class="gph31" href="#" style="display:flex;align-items:center;gap:8px;color:#F3F2F2;text-decoration:none">LinkedIn</a><a class="gph32" href="#" style="display:flex;align-items:center;gap:8px;color:#F3F2F2;text-decoration:none">Behance</a><a class="gph33" href="https://wa.me/584128172712" style="display:flex;align-items:center;gap:8px;color:#F3F2F2;text-decoration:none">WhatsApp</a>
+        <a class="gph30" href="#" style="display:flex;align-items:center;gap:8px;color:#F3F2F2;text-decoration:none">Instagram</a><a class="gph33" href="https://wa.me/584128172712" style="display:flex;align-items:center;gap:8px;color:#F3F2F2;text-decoration:none">WhatsApp</a>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;font-size:15px">

@@ -300,7 +300,7 @@ export default function LandingGP({ html }) {
           const act = i === pos
           el.style.opacity = act ? '1' : '.46'
           el.style.transform = act ? 'scale(1)' : 'scale(.97)'
-          el.style.cursor = act ? 'grab' : 'pointer'
+          el.style.cursor = act ? 'default' : 'pointer'
           const nav = $('[data-tst-nav]', el)
           if (nav) {
             if (!anim || reduce) nav.style.transition = 'none'
@@ -358,7 +358,7 @@ export default function LandingGP({ html }) {
           locked = e.pointerType === 'mouse' || Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'
           if (locked === 'y') { dragging = false; wrap.classList.remove('is-dragging'); paused = false; return }
           track.style.transition = 'none'
-          cards.forEach(el => { el.style.transition = 'none'; el.style.cursor = 'grabbing' })
+          cards.forEach(el => { el.style.transition = 'none' })
         }
         maxDx = Math.max(maxDx, Math.abs(dx))
         const now = performance.now(), dt = Math.max(1, now - prevT)
